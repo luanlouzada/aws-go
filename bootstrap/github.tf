@@ -77,9 +77,7 @@ data "aws_iam_policy_document" "github_deploy" {
       "s3:CreateBucket",
       "s3:DeleteBucket*",
       "s3:DeleteObject*",
-      "s3:GetBucket*",
-      "s3:GetLifecycleConfiguration",
-      "s3:GetObject*",
+      "s3:Get*",
       "s3:ListBucket",
       "s3:ListBucketVersions",
       "s3:PutBucket*",
@@ -129,8 +127,11 @@ data "aws_iam_policy_document" "github_deploy" {
       "logs:TagResource",
       "logs:UntagResource"
     ]
+    # CreateLogGroup/ListTags usam o ARN do log group sem :*; streams usam :*.
     resources = [
+      "arn:${data.aws_partition.current.partition}:logs:${var.aws_region}:${var.aws_account_id}:log-group:/aws/lambda/${local.application_resource_pattern}",
       "arn:${data.aws_partition.current.partition}:logs:${var.aws_region}:${var.aws_account_id}:log-group:/aws/lambda/${local.application_resource_pattern}:*",
+      "arn:${data.aws_partition.current.partition}:logs:${var.aws_region}:${var.aws_account_id}:log-group:/aws/apigateway/${local.application_resource_pattern}",
       "arn:${data.aws_partition.current.partition}:logs:${var.aws_region}:${var.aws_account_id}:log-group:/aws/apigateway/${local.application_resource_pattern}:*"
     ]
   }

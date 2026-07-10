@@ -58,10 +58,12 @@ variable "tags" {
 
 locals {
   resource_prefix = "${var.project_name}-${random_id.suffix.hex}"
-  frontend_origin = "https://${aws_cloudfront_distribution.frontend.domain_name}"
-  cognito_domain  = "https://${aws_cognito_user_pool_domain.auth.domain}.auth.${var.aws_region}.amazoncognito.com"
-  api_read_scope  = "${aws_cognito_resource_server.images.identifier}/images.read"
-  api_write_scope = "${aws_cognito_resource_server.images.identifier}/images.write"
+  # Cognito rejeita dominios com a palavra reservada "aws".
+  cognito_domain_prefix = "imagelab-${random_id.suffix.hex}"
+  frontend_origin       = "https://${aws_cloudfront_distribution.frontend.domain_name}"
+  cognito_domain        = "https://${aws_cognito_user_pool_domain.auth.domain}.auth.${var.aws_region}.amazoncognito.com"
+  api_read_scope        = "${aws_cognito_resource_server.images.identifier}/images.read"
+  api_write_scope       = "${aws_cognito_resource_server.images.identifier}/images.write"
 }
 
 resource "random_id" "suffix" {

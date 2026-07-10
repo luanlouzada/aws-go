@@ -40,9 +40,10 @@ locals {
   state_bucket_name = "${var.project_name}-tfstate-${var.aws_account_id}-${var.aws_region}"
   state_key         = "${var.project_name}/terraform.tfstate"
   role_name         = "${var.project_name}-github-deploy"
-  # A aplicacao usa random_id com 4 bytes (8 hexadecimais) entre o nome do
-  # projeto e o sufixo do recurso. O padrao nao alcanca o role ou o state.
-  application_resource_pattern = "${var.project_name}-????????-*"
+  # A aplicacao usa random_id com 4 bytes (8 hexadecimais). Alguns recursos
+  # usam so o prefixo (ex.: log group do API Gateway); outros acrescentam
+  # sufixo (-api, -frontend). O padrao nao alcanca o role ou o state.
+  application_resource_pattern = "${var.project_name}-????????*"
 }
 
 data "aws_partition" "current" {}

@@ -101,7 +101,7 @@ resource "aws_cognito_user_pool_client" "frontend" {
 }
 
 resource "aws_cognito_user_pool_domain" "auth" {
-  domain                = local.resource_prefix
+  domain                = local.cognito_domain_prefix
   user_pool_id          = aws_cognito_user_pool.users.id
   managed_login_version = 1
 }

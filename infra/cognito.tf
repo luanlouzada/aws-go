@@ -89,11 +89,7 @@ resource "aws_cognito_user_pool_client" "frontend" {
     refresh_token = "days"
   }
 
-  refresh_token_rotation {
-    feature                    = "ENABLED"
-    retry_grace_period_seconds = 10
-  }
-
+  # Refresh token rotation exige tier acima de LITE; mantemos LITE pelo custo.
   explicit_auth_flows = ["ALLOW_USER_SRP_AUTH"]
 
   enable_token_revocation       = true

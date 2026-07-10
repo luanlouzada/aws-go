@@ -31,8 +31,7 @@ O Cognito está configurado como cliente público, sem `client_secret`, usando s
 - Access token JWT: 5 minutos, mantido somente em memória.
 - ID token: usado apenas para mostrar o email na interface; nunca autoriza a API.
 - Refresh token: 24 horas, mantido no `sessionStorage` da aba.
-- Rotação: habilitada; cada refresh devolve e substitui o refresh token anterior.
-- Retry grace period: 10 segundos, para tolerar uma repetição causada por falha de rede.
+- Rotação de refresh token: desabilitada no tier Cognito LITE (custo); revogação continua habilitada.
 - Logout: chama `/oauth2/revoke`, limpa o estado local e encerra o cookie do Hosted UI.
 - API Gateway: valida assinatura, issuer, audience/client ID, expiração e scopes.
 - Scopes: `image-lab-api/images.write` no POST e `image-lab-api/images.read` no GET.

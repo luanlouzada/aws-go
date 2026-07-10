@@ -332,7 +332,7 @@
       if (await handleCallback()) return;
       if (sessionStorage.getItem(storageKeys.refreshToken)) {
         await refreshAccessToken();
-        showMessage("Sessão restaurada com refresh token rotativo.");
+        showMessage("Sessão restaurada com refresh token.");
       } else {
         renderSignedOut();
       }

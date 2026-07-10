@@ -80,9 +80,7 @@ data "aws_iam_policy_document" "github_deploy" {
       "s3:Get*",
       "s3:ListBucket",
       "s3:ListBucketVersions",
-      "s3:PutBucket*",
-      "s3:PutLifecycleConfiguration",
-      "s3:PutObject*"
+      "s3:Put*"
     ]
     resources = [
       "arn:${data.aws_partition.current.partition}:s3:::${local.application_resource_pattern}",
@@ -181,7 +179,7 @@ data "aws_iam_policy_document" "github_deploy" {
   # policy is limited to API Gateway resources in this Region rather than IDs.
   statement {
     sid     = "ManageRegionalHTTPAPIs"
-    actions = ["apigateway:DELETE", "apigateway:GET", "apigateway:PATCH", "apigateway:POST", "apigateway:PUT"]
+    actions = ["apigateway:DELETE", "apigateway:GET", "apigateway:PATCH", "apigateway:POST", "apigateway:PUT", "apigateway:TagResource", "apigateway:UntagResource"]
     resources = [
       "arn:${data.aws_partition.current.partition}:apigateway:${var.aws_region}::/apis*",
       "arn:${data.aws_partition.current.partition}:apigateway:${var.aws_region}::/tags/*"

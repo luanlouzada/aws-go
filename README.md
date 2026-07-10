@@ -73,7 +73,7 @@ aws sts get-caller-identity
 
 ## Testar e publicar
 
-O caminho recomendado é o pipeline OIDC descrito em [`docs/github-actions.md`](docs/github-actions.md). Ele não cria ambiente `dev`: há apenas CI sem AWS e uma entrega manual para o ambiente descartável `aws-classroom`.
+O caminho recomendado é o pipeline OIDC descrito em [`docs/github-actions.md`](docs/github-actions.md). Ele não cria ambiente `dev`: há CI sem AWS e entrega automática em push para `main` no ambiente descartável `aws-classroom`.
 
 1. Crie a configuração local:
 
@@ -124,7 +124,7 @@ internal/resizehandler  validação, decode, resize e persistência
 web                     SPA sem framework ou dependências externas
 infra                   OpenTofu para todos os recursos AWS
 bootstrap               State S3 e papel GitHub OIDC criados uma unica vez
-.github/workflows       CI sem AWS e entrega manual protegida
+.github/workflows       CI sem AWS e entrega automatica em main
 ```
 
 ## Endpoints

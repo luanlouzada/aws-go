@@ -3,7 +3,7 @@
 O repositório tem dois workflows:
 
 - `CI`: executa em pull requests e pushes para `main`, sem acessar a AWS.
-- `AWS delivery`: execução manual com `plan`, `apply` ou `destroy`, protegida pelo GitHub Environment `aws-classroom`.
+- `AWS delivery`: em push para `main` faz `apply` automaticamente; também pode ser disparado manualmente com `plan`, `apply` ou `destroy`. Usa o GitHub Environment `aws-classroom`.
 
 As Actions são fixadas por SHA completo. O workflow de entrega usa OIDC para receber credenciais STS temporárias; não crie secrets `AWS_ACCESS_KEY_ID` ou `AWS_SECRET_ACCESS_KEY`.
 
@@ -42,8 +42,8 @@ Crie o Environment `aws-classroom` em **Settings → Environments**.
 
 Recomendações:
 
-- adicione required reviewers;
 - permita deploy somente a partir de `main`;
+- para o apply automático no push funcionar sem espera, **não** configure required reviewers;
 - não permita bypass das regras de proteção;
 - mantenha secrets apenas nesse Environment.
 
@@ -75,7 +75,9 @@ As Lambdas também não precisam de secrets: o OpenTofu injeta apenas `IMAGES_BU
 
 ## 4. Executar
 
-Em **Actions → AWS delivery → Run workflow**, selecione:
+Todo push em `main` dispara `AWS delivery` com `apply` (plan + apply do mesmo arquivo).
+
+Para operações manuais, em **Actions → AWS delivery → Run workflow**:
 
 - `plan`: somente mostra as mudanças;
 - `apply`: produz o plan e aplica exatamente aquele arquivo;

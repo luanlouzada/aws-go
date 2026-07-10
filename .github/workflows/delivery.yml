@@ -1,6 +1,8 @@
 name: AWS delivery
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       operation:
@@ -11,6 +13,7 @@ on:
           - plan
           - apply
           - destroy
+        default: apply
       confirm_destroy:
         description: Must be checked when operation is destroy
         required: false
@@ -27,12 +30,13 @@ concurrency:
 
 jobs:
   delivery:
-    name: ${{ inputs.operation }} AWS classroom stack
+    name: ${{ github.event_name == 'push' && 'apply' || inputs.operation }} AWS classroom stack
     runs-on: ubuntu-latest
     timeout-minutes: 40
     environment: aws-classroom
 
     env:
+      OPERATION: ${{ github.event_name == 'push' && 'apply' || inputs.operation }}
       AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
       AWS_REGION: ${{ vars.AWS_REGION }}
       AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
@@ -50,7 +54,6 @@ jobs:
       - name: Validate protected environment configuration
         shell: bash
         env:
-          OPERATION: ${{ inputs.operation }}
           CONFIRM_DESTROY: ${{ inputs.confirm_destroy }}
         run: |
           required=(AWS_ACCOUNT_ID AWS_REGION AWS_DEPLOY_ROLE_ARN TOFU_STATE_BUCKET TF_VAR_budget_email)
@@ -112,8 +115,6 @@ jobs:
 
       - name: Create execution plan
         shell: bash
-        env:
-          OPERATION: ${{ inputs.operation }}
         run: |
           if [[ "$OPERATION" == "destroy" ]]; then
             tofu -chdir=infra plan -destroy -lock-timeout=5m -out=/tmp/image-lab.tfplan
@@ -125,5 +126,5 @@ jobs:
         run: tofu -chdir=infra show -no-color /tmp/image-lab.tfplan
 
       - name: Apply reviewed plan
-        if: inputs.operation == 'apply' || inputs.operation == 'destroy'
+        if: env.OPERATION == 'apply' || env.OPERATION == 'destroy'
         run: tofu -chdir=infra apply -auto-approve -lock-timeout=5m /tmp/image-lab.tfplan

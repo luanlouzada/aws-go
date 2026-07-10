@@ -140,6 +140,21 @@ data "aws_iam_policy_document" "github_deploy" {
     resources = ["*"]
   }
 
+  # HTTP API access logs usam o Log Delivery service; AWS exige Resource "*".
+  statement {
+    sid = "ManageAPIGatewayLogDelivery"
+    actions = [
+      "logs:CreateLogDelivery",
+      "logs:DeleteLogDelivery",
+      "logs:DescribeResourcePolicies",
+      "logs:GetLogDelivery",
+      "logs:ListLogDeliveries",
+      "logs:PutResourcePolicy",
+      "logs:UpdateLogDelivery"
+    ]
+    resources = ["*"]
+  }
+
   statement {
     sid = "ManageProjectIAMRoles"
     actions = [

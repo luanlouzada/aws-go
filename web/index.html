@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Image Lab — AWS + Go</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Image Lab, página inicial">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Image Lab</span>
+      </a>
+      <nav class="auth-actions" aria-label="Conta">
+        <span id="user-email" class="user-email" hidden></span>
+        <button id="login-button" class="button button-secondary" type="button">Entrar</button>
+        <button id="signup-button" class="button button-primary" type="button">Criar conta</button>
+        <button id="logout-button" class="button button-secondary" type="button" hidden>Sair</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Serverless por baixo. Simples por fora.</p>
+        <h1 id="page-title">Redimensione uma imagem com Go e AWS.</h1>
+        <p class="hero-copy">
+          O arquivo vai direto ao S3. Duas Lambdas cuidam da autorização e do processamento sem manter servidor ligado.
+        </p>
+      </section>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <section id="signed-out-panel" class="panel signed-out-panel">
+        <h2>Comece com uma sessão segura</h2>
+        <p>O login usa Cognito, Authorization Code, PKCE e refresh token rotativo.</p>
+        <button id="panel-login-button" class="button button-primary" type="button">Entrar com Cognito</button>
+      </section>
+
+      <section id="workspace" class="workspace" hidden>
+        <form id="resize-form" class="panel form-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="step">01 / Configuração</p>
+              <h2>Escolha o resultado</h2>
+            </div>
+            <span class="limit">JPEG ou PNG · até 5 MB</span>
+          </div>
+
+          <label class="file-drop" for="image-file">
+            <span class="file-drop-title">Selecione uma imagem</span>
+            <span id="file-name" class="file-drop-copy">Clique para procurar no computador</span>
+            <input id="image-file" name="image" type="file" accept="image/jpeg,image/png" required />
+          </label>
+
+          <div class="fields-grid">
+            <label>
+              <span>Largura</span>
+              <span class="input-with-unit">
+                <input id="width" name="width" type="number" min="64" max="1920" value="800" required />
+                <span>px</span>
+              </span>
+            </label>
+            <label>
+              <span>Altura</span>
+              <span class="input-with-unit">
+                <input id="height" name="height" type="number" min="64" max="1920" value="600" required />
+                <span>px</span>
+              </span>
+            </label>
+            <label>
+              <span>Ajuste</span>
+              <select id="fit" name="fit">
+                <option value="contain">Conter, sem recorte</option>
+                <option value="cover">Cobrir e recortar</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="submit-button" class="button button-primary submit-button" type="submit">
+            Redimensionar imagem
+          </button>
+        </form>
+
+        <section id="result-panel" class="panel result-panel" aria-labelledby="result-title" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="step">02 / Resultado</p>
+              <h2 id="result-title">Imagem pronta</h2>
+            </div>
+            <span id="result-size" class="limit"></span>
+          </div>
+          <div class="image-stage">
+            <img id="result-image" alt="Imagem redimensionada" />
+          </div>
+          <a id="download-link" class="button button-secondary" href="#" target="_blank" rel="noopener noreferrer">
+            Abrir imagem
+          </a>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <span>Go · Lambda · API Gateway · S3 · Cognito · CloudFront</span>
+      <span>Objetos removidos automaticamente em 7 dias.</span>
+    </footer>
+  </body>
+</html>

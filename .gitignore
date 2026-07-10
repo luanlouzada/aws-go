@@ -1,0 +1,18 @@
+# Go/Lambda build artifacts
+/build/
+
+# OpenTofu local state and providers
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+
+# Local/editor files
+.env
+.DS_Store
+.idea/
+.vscode/

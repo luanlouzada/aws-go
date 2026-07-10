@@ -1,5 +1,9 @@
 # Go/Lambda build artifacts
 /build/
+*.exe
+*.test
+coverage.out
+coverage.html
 
 # OpenTofu local state and providers
 **/.terraform/
@@ -8,6 +12,10 @@
 *.tfplan
 *.tfvars
 !*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 crash.log
 crash.*.log
 
